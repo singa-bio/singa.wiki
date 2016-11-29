@@ -13,7 +13,7 @@ Everything is under constant development, currently many sections are unfinished
 ## Current structure
 SiNGA is currently divided into six modules intended for different areas of application. The sections listed in the following part are less likely to change, so some of the packages you might want to use are:
 
-### Module: Core 
+### Core 
 You probably won't need this package if, you a not planning to use other SiNGA modules. I contains multiple classes and interfaces to provide a uniform basis for problem independent (if there is such a thing) programming. 
 
 ##### Events
@@ -27,10 +27,10 @@ The *identifier* model can be used to make objects identifiable using a uniforml
 *Range* is a pair of bounded objects that can be used to check whether something lies inside or outside of this range.  
 A *label* is an object that identifies the location or position of something in the object that implements this interface.
 
-### Module: Mathematics
+###  [[Mathematics|Mathematics-(Package)]] 
 The mathematics package is designed for the convenient and uniform handling of everything mathematical.
 
-##### Concepts
+#####   [[Concepts|Concepts-(Mathematics)]] 
 The most important interfaces of this package. We try to implement mathematical concepts such as *addition*, *subtraction* and *inversion* as interfaces to allow for unrestricted implementation of those concepts for usage in *vectors*, *matrices*, *scalars*, and so on. Those interfaces also provide default convenience methods, that are for instance able to sum over vectors or matrices.
 
 ##### Vectors
@@ -60,13 +60,13 @@ Chemical entities can be parsed from the ChEBI Database and imported frmo PubChe
 ##### Physical
 The physical representations of chemical entities approaches the problem from a graph theoretic side. This is currently under development.
 
-### Module: Simulation
+### Simulation
 This module is currently combining an api to simulate different cellular processes using an approach similar to cellular automata; the eponymic graph automata, and an javafx implementations (application class BioGraphSimulation) as a gui.
 
 In a modular approach, a simulation is created (examples can be found in the SimulationExampleProvider class) with a spatial and temporal component. A underlying graph automaton is specified, where each node is capable of holding a certain concentration of species. Furthermore different phenomena (currently diffusion and chemical reactions) can be applied to change those concentrations.
 
-### Module: Units
+### Units
 The units package is based on the phenomenal [Units of Measurement](https://github.com/unitsofmeasurement) package. Some systems biology specific units are defined and some Utilities are implemented.
 
-### Module: Javafx
+### Javafx
 The javafx package contains a renderer based interface, that provides default implementations to draw the geometric shapes from the mathematics package.
