@@ -1,6 +1,6 @@
 The mathematics package is designed for the convenient and uniform handling of everything mathematical.
 
-##### Concepts
+##### [[Concepts|Concepts-(Mathematics)]]
 The most important interfaces of this package. We try to implement mathematical concepts such as *addition*, *subtraction* and *inversion* as interfaces to allow for unrestricted implementation of those concepts for usage in *vectors*, *matrices*, *scalars*, and so on. Those interfaces also provide default convenience methods, that are for instance able to sum over vectors or matrices.
 
 ##### Vectors
