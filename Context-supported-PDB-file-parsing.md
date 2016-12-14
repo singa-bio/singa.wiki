@@ -8,7 +8,7 @@ All `ATOM` and `HETATOM` lines are mapped with a unique identifier. The identifi
 
 `1F7V-0-B-494-1042` -> `HETATM 1042  N4  5MC B 949      30.934  17.119  48.766  1.00  0.00           N`
 
-In this context a **leaf** is the last grouping element of each atom, i.e. residue, nucleotide or ligand. Additionally the name of the leaf is remembered (e.g. 494 -> 5MC).
+In this context a **leaf** is the last grouping element of each atom, i.e. residue, nucleotide or ligand. Additionally the name of the leaf is remembered (e.g. 949 -> 5MC).
 
 ## Build parsing tree by contextual information
 
