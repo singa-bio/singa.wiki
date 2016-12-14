@@ -24,4 +24,6 @@ Since SiNGA handles molecular structures as graphs each residue and nucleotide i
 
 **Not yet implemented:**
 
-Additionally ligands can be connected using the cif (`chem_comp_bond` section) files provided by the pdb. (e.g. https://files.rcsb.org/ligands/view/COB.cif). Using SIMLES String or previously parsed ligands a graph isomorphic approach can be used to identify parts of, or whole ligands based on their graph representation.
+* Additionally ligands can be connected using the cif (`chem_comp_bond` section) files provided by the pdb. (e.g. https://files.rcsb.org/ligands/view/COB.cif).
+
+* Using SIMLES or SMARTS Strings or previously parsed substructures a graph isomorphic approach can be used to identify parts of, or whole leafs based on their graph representation.
