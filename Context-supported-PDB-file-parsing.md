@@ -12,7 +12,7 @@ In this context a **leaf** is the last grouping element of each atom, i.e. resid
 
 ## Build parsing tree by contextual information
 
-A temporary tree is recursively build to bring the information of each atom into context. The root of each tree is its PDBID. The next branches would be the MODELs for NMR Structures, otherwise this layer is omitted. The next layer is the CHAIN, followed by the individual leafs. Each leaf is assigned its identifier and name. Afterwards the atoms contained in this leaf are created and referenced in this leaf.
+A temporary tree is recursively build to bring the information of each atom into context. The root of each tree is its PDBID. The next branches would be the MODELs for NMR Structures, otherwise this layer is omitted. The next layer is the CHAIN, followed by the individual leafs. Each leaf is assigned its identifier and name. Afterwards the atoms contained in this leaf are created and referenced.
 
 ## Tree traversal and structure creation
 
