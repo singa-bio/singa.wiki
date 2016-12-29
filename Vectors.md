@@ -15,7 +15,7 @@ A basketball and a tennis ball are thrown on a field. They come to a rest and yo
 
 You might ask the following questions:
 
-#### What is the distance between** them
+#### What is the distance between them?
 
 Use
 
