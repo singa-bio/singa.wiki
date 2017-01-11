@@ -4,11 +4,11 @@ PDB files are parsed in four steps:
  
 All `ATOM` and `HETATOM` lines are mapped with a unique identifier. The identifier contains all information about the grouping of this particular atom and has the form `[PDBID]-[MODEL]-[CHAIN]-[LEAF]-[ATOM]`. This results in entries like:
 
-`1F7V-0-B-494-1041` -> `HETATM 1041  C4  5MC B 949      31.851  17.685  47.989  1.00  0.00           C`
+`1F7V-0-B-494-1041` → `HETATM 1041  C4  5MC B 949      31.851  17.685  47.989  1.00  0.00           C`
 
-`1F7V-0-B-494-1042` -> `HETATM 1042  N4  5MC B 949      30.934  17.119  48.766  1.00  0.00           N`
+`1F7V-0-B-494-1042` → `HETATM 1042  N4  5MC B 949      30.934  17.119  48.766  1.00  0.00           N`
 
-In this context a **leaf** is the last grouping element of each atom, i.e. residue, nucleotide or ligand. Additionally the name of the leaf is remembered (e.g. 949 -> 5MC).
+In this context a **leaf** is the last grouping element of each atom, i.e. residue, nucleotide or ligand. Additionally the name of the leaf is remembered (e.g. 949 → 5MC).
 
 ## Build parsing tree by contextual information
 
