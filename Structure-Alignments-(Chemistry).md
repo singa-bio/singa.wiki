@@ -25,49 +25,16 @@ SiNGA features easy guidance through the whole process of structural motif scree
 
 The following sections address different scenarios, which you might encounter during your research.
 
-## Understanding Fit3D parameters
-
-### RMSD and distance tolerance
-
-For a first try of the algorithm the default parameters should be suitable. However, Fit3D depends exclusively on two parameters:
-
-- the **maximal allowed root-mean-squared displacement (RMSD)** for a candidate to be considered as match that defaults to Å and 
-- the **distance tolerance** that is used when extracting microenvironments (see [doi:10.1089/cmb.2014.0263](http://online.liebertpub.com/doi/abs/10.1089/cmb.2014.0263)) that defaults to 1.0 Å.
-
-It is important to understand that the RMSD is strongly intertwined with the atoms used for representation of the query motif and its size. Specifically, that means that the fewer atoms are used to 
-represent 
-the motif (e.g. only alpha carbons), the lower the RMSD tends to be, even if the agreement is not good between candidate and query. The problem to "scale" the RMSD is yet to be answered, for more 
-details about the behavior of the RMSD value see the paper of [Stark _et al._ 2003](https://linkinghub.elsevier.com/retrieve/pii/S0022283603000457)
-
-The parameters can be adjusted with the `Fit3DBuilder`.
-
-### Atom representation
-
-You can use SiNGAs `AtomFilter` and `AtomRepresentationSchemeType` together with Fit3D to represent the query structural motif by your specific needs. The `AtomFilter` can even be concatenated as 
-you want thanks to the `Predicate`-API of Java 8. Per default Fit3D uses all non-hydrogen atoms for the alignments.
-
-For example, if you want to find a nucleotide motif represented by the phosphorus atoms only, you should call:
-
-    Fit3D fit3d = Fit3DBuilder.create()
-        .query(nucleotideMotif)
-        .target(nucleotideTarget.getAllChains().get(0)) // use the first chain
-        .atomFilter(AtomFilter.isPhosphorus())
-        .run();
-
-Or if you are interested in the sidechain accuracy of the alignment of a protein motif, you can use:
-
-    Fit3D fit3d = Fit3DBuilder.create()
-        .query(proteinMotif)
-        .target(proteinTarget.getAllChains().get(0)) // use the first chain
-        .representationScheme(RepresentationSchemeType.SIDECHAIN_CENTROID)
-        .run();
-
 ## Define a query structural motif and screen for it in a single target structure
 
 A very popular and well-studied example of a structural motif is the catalytic triad of serine proteases (the upper left in the grid of the motif examples figure). This catalytic site consists of 
 three residues that can even be spread along multiple protein chains (we call that inter-molecular) as it is the case for [4CHA](http://www.rcsb.org/pdb/explore/explore.do?structureId=4cha). For 
 that particular protein residues `57` and `102` of chain B and residue `102` of chain C comprise the motif. This is also a good example to understand that structural motifs are not necessarily 
 neighbored on protein sequence level and thus sometimes hard to detect by multiple sequence alignment methods.
+
+Within SiNGA whole PDB structures are represented as `Structure`. Models, chains and structural motifs are organized in `BranchSubstructures` that bundle multiple `LeafSubstructure`s. 
+`LeafSubstructure`s are entities that can contain residues, nucleotides, ligands, etc. For details about how SiNGA handles PDB files refer to the 
+[parsing wiki page](https://github.com/cleberecht/singa/wiki/Context-supported-PDB-file-parsing).
 
 To run a Fit3D search of the catalytic triad against another member of the same protein family you have to load the query structure and define the motif of interest:
 
@@ -110,7 +77,7 @@ Load a query structure that contains the structural motif of interest, e.g. chai
     
 Extract the structural motif:
 
-    StructuralMotif queryMotif = StructuralMotif.fromLeafs(1, motifContainingStructure, LeafIdentifers.of("A-22", "A-51", "A-52", "A-74"));
+    StructuralMotif queryMotif = StructuralMotif.fromLeafs(1 /*intrinsically used identifier*/, motifContainingStructure, LeafIdentifers.of("A-22", "A-51", "A-52", "A-74"));
     
 [[images/motif_2ees.png]]
 
@@ -138,8 +105,7 @@ or
     
 Read the content of this file as `List<String>`, e.g. by using the `Files`-API:
 
-    List<String> targets = Files.lines(Paths.get("/home/user/targets.txt")
-                                .collect(Collectors.asList());
+    List<String> targets = Files.getAllLines(Paths.get("/home/user/targets.txt");
     
 Now you are ready to set up a Fit3D search and obtain the matches found:
 
@@ -158,9 +124,11 @@ That's it! You have successfully performed a Fit3D search against multiple targe
 
 You can write the aligned matches in PDB format for visual inspection (e.g. with PyMOL):
 
-    fit3d.writeMatches(Paths.get("/tmp/matches");
+    fit3d.writeMatches(Paths.get("/tmp/matches"));
     
 The result for the purine riboswitch family could look like this:
+
+[[images/motif_2ees_result.png]]
 
 #### Analyze matches
 
@@ -170,5 +138,40 @@ All matches are stored as a `TreeMap` sorted by ascending RMSD value. Hence, the
     
 Now one can use the `SubstructureSuperimposition` implementation to get the RMSD value, mapped candidates, etc.
 
+## Understanding Fit3D parameters
 
+### RMSD and distance tolerance
+
+For a first try of the algorithm the default parameters should be suitable. However, Fit3D depends exclusively on two parameters:
+
+- the **maximal allowed root-mean-squared displacement (RMSD)** for a candidate to be considered as match that defaults to 2.5 Å and 
+- the **distance tolerance** that is used when extracting microenvironments (see [doi:10.1089/cmb.2014.0263](http://online.liebertpub.com/doi/abs/10.1089/cmb.2014.0263)) that defaults to 1.0 Å.
+
+It is important to understand that the RMSD is strongly intertwined with the atoms used for representation of the query motif and its size. Specifically, that means that the fewer atoms are used to 
+represent 
+the motif (e.g. only alpha carbons), the lower the RMSD tends to be, even if the agreement is not good between candidate and query. The problem to "scale" the RMSD is yet to be answered, for more 
+details about the behavior of the RMSD value see the paper of [Stark _et al._ 2003](https://linkinghub.elsevier.com/retrieve/pii/S0022283603000457).
+
+The parameters can be adjusted with the `Fit3DBuilder`.
+
+### Atom representation
+
+You can use SiNGAs `AtomFilter` and `AtomRepresentationSchemeType` together with Fit3D to represent the query structural motif by your specific needs. The `AtomFilter` can even be concatenated as 
+you want thanks to the `Predicate`-API of Java 8. Per default Fit3D uses all non-hydrogen atoms for the alignments.
+
+For example, if you want to find a nucleotide motif represented by the phosphorus atoms only, you should call:
+
+    Fit3D fit3d = Fit3DBuilder.create()
+        .query(nucleotideMotif)
+        .target(nucleotideTarget.getAllChains().get(0)) // use the first chain
+        .atomFilter(AtomFilter.isPhosphorus())
+        .run();
+
+Or if you are interested in the sidechain accuracy of the alignment of a protein motif, you can use:
+
+    Fit3D fit3d = Fit3DBuilder.create()
+        .query(proteinMotif)
+        .target(proteinTarget.getAllChains().get(0)) // use the first chain
+        .representationScheme(RepresentationSchemeType.SIDECHAIN_CENTROID)
+        .run();
 
