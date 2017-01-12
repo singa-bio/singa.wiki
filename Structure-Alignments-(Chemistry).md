@@ -1,4 +1,4 @@
-Within the chemistry package, SiNGA provides algorithms to perform alignments of macromolecular structures that the provided in PDB format.
+Within the chemistry package, SiNGA provides algorithms to perform alignments of macromolecular structures that are provided in PDB format.
 
 At the moment the **Fit3D algorithm** for substructure search (see [doi:10.1089/cmb.2014.0263](http://online.liebertpub.com/doi/abs/10.1089/cmb.2014.0263)) is implemented that provides the ability 
 to align structural motifs (implemented as `StructuralMotif`) against single 
@@ -37,7 +37,7 @@ For a first try of the algorithm the default parameters should be suitable. Howe
 It is important to understand that the RMSD is strongly intertwined with the atoms used for representation of the query motif and its size. Specifically, that means that the fewer atoms are used to 
 represent 
 the motif (e.g. only alpha carbons), the lower the RMSD tends to be, even if the agreement is not good between candidate and query. The problem to "scale" the RMSD is yet to be answered, for more 
-details about the behavior of the RMSD value see teh paper of [Stark _et al._ 2003](https://linkinghub.elsevier.com/retrieve/pii/S0022283603000457)
+details about the behavior of the RMSD value see the paper of [Stark _et al._ 2003](https://linkinghub.elsevier.com/retrieve/pii/S0022283603000457)
 
 The parameters can be adjusted with the `Fit3DBuilder`.
 
@@ -46,7 +46,7 @@ The parameters can be adjusted with the `Fit3DBuilder`.
 You can use SiNGAs `AtomFilter` and `AtomRepresentationSchemeType` together with Fit3D to represent the query structural motif by your specific needs. The `AtomFilter` can even be concatenated as 
 you want thanks to the `Predicate`-API of Java 8. Per default Fit3D uses all non-hydrogen atoms for the alignments.
 
-If you for example want to find a nucleotide motif represented by the phosphorus atoms only, you should call:
+For example, if you want to find a nucleotide motif represented by the phosphorus atoms only, you should call:
 
     Fit3D fit3d = Fit3DBuilder.create()
         .query(nucleotideMotif)
@@ -82,7 +82,7 @@ Now you can easily run a search in an arbitrary target structure, e.g. [1KLT](ht
         .target(target.getAllModels().get(0)) // use the first model (there is only one because its an Xtal structure)
         .run();
         
-You can also perform this search only against the single chain A of the target:
+You can also perform this search against the single chain A of the target:
 
     Structure target = PDBParserService.parseProteinById("1KLT", "A");
     Fit3D fit3d = Fit3DBuilder.create()
