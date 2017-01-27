@@ -39,7 +39,7 @@ Within SiNGA whole PDB structures are represented as `Structure`. Models, chains
 To run a Fit3D search of the catalytic triad against another member of the same protein family you have to load the query structure and define the motif of interest:
 
     Structure target = PDBParserService.parseProteinById("4CHA");
-    StructuralMotif queryMotif = StructuralMotif.fromLeafs(1, target, LeafIdentifers.of("B-57", "B-102", "C-195"));
+    StructuralMotif queryMotif = StructuralMotif.fromLeafs(1, target, LeafIdentifiers.of("B-57", "B-102", "C-195"));
 
 Now you can easily run a search in an arbitrary target structure, e.g. [1KLT](http://www.rcsb.org/pdb/explore/explore.do?structureId=1klt):
 
@@ -77,13 +77,13 @@ Load a query structure that contains the structural motif of interest, e.g. chai
     
 Extract the structural motif:
 
-    StructuralMotif queryMotif = StructuralMotif.fromLeafs(1 /*intrinsically used identifier*/, motifContainingStructure, LeafIdentifers.of("A-22", "A-51", "A-52", "A-74"));
+    StructuralMotif queryMotif = StructuralMotif.fromLeafs(1 /*intrinsically used identifier*/, motifContainingStructure, LeafIdentifiers.of("A-22", "A-51", "A-52", "A-74"));
     
 [[images/motif_2ees.png]]
 
 Define a position-specific exchange of cysteine `74` to uracil:
 
-    queryMotif.addExchangableType(LeafIdentifier.fromString("A-74"), NucleotideFamily.URIDINE);
+    queryMotif.addExchangableFamily(LeafIdentifier.fromString("A-74"), NucleotideFamily.URIDINE);
 
 ### Read the list of target structures
 
@@ -156,7 +156,7 @@ The parameters can be adjusted with the `Fit3DBuilder`.
 
 ### Atom representation
 
-You can use SiNGAs `AtomFilter` and `AtomRepresentationSchemeType` together with Fit3D to represent the query structural motif by your specific needs. The `AtomFilter` can even be concatenated as 
+You can use SiNGAs `StructuralEntityFilter.Atoms` and `AtomRepresentationSchemeType` together with Fit3D to represent the query structural motif by your specific needs. The `StructuralEntityFilter.Atoms` can even be concatenated as 
 you want thanks to the `Predicate`-API of Java 8. Per default Fit3D uses all non-hydrogen atoms for the alignments.
 
 For example, if you want to find a nucleotide motif represented by the phosphorus atoms only, you should call:
@@ -164,10 +164,10 @@ For example, if you want to find a nucleotide motif represented by the phosphoru
     Fit3D fit3d = Fit3DBuilder.create()
         .query(nucleotideMotif)
         .target(nucleotideTarget.getAllChains().get(0)) // use the first chain
-        .atomFilter(AtomFilter.isPhosphorus())
+        .atomFilter(StructuralEntityFilter.Atoms.isPhosphorus())
         .run();
 
-Or if you are interested in the sidechain accuracy of the alignment of a protein motif, you can use:
+Or if you are interested in the side chain accuracy of the alignment of a protein motif, you can use:
 
     Fit3D fit3d = Fit3DBuilder.create()
         .query(proteinMotif)
