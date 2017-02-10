@@ -48,17 +48,9 @@ The implemented section of geometrical objects is not only intended for renderin
 ##### Graphs
 Graphs are collections of objects that are connected by edges (as we a sure you all know). Nodes are modeled to "know" their neighbors and have a position, that can or cannot be assigned. Some simple graph oriented calculations can be done.
 
-### Module: Chemistry
-The chemistry package is roughly divided into an descriptive and physical approach to represent chemical entities.
-
-##### Elements
-The elements package provides all elements with some often used attributes. It is also possible to quickly create isotopes and ions from elements.
-
-##### Parser
-Chemical entities can be parsed from the ChEBI Database and imported frmo PubChem XML Files.
-
-##### Physical
-The physical representations of chemical entities approaches the problem from a graph theoretic side. This is currently under development.
+### [[Chemistry|Chemistry-(Package)]] 
+The chemistry package is roughly divided into an descriptive and physical approach to represent and process chemical 
+entities.
 
 ### Simulation
 This module is currently combining an api to simulate different cellular processes using an approach similar to cellular automata; the eponymic graph automata, and an javafx implementations (application class BioGraphSimulation) as a gui.
