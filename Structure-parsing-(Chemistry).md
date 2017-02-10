@@ -45,14 +45,14 @@ Additionally a local PDB installations can be setup and used to provide multiple
 ### Reducing 
 
 Structures can be parsed in a reduced form to omit parts that are not needed for further analysis to speed up the 
-parsing process and in some cases the further processing speed.
+parsing process and in some cases further processing.
 
     Structure structure = StructureParser.online()
         .identifier("1PQS")
         .model(2)
         .parse();
 
-To only get model 2 fo a multi model NMR structure.
+To only get model 2 for a multi model NMR structure.
 
     Structure structure = StructureParser.online()
         .identifier("1BRR")
