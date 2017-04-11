@@ -1,7 +1,10 @@
 # Mathematics
+* [package information](https://github.com/cleberecht/singa/wiki/Mathematics-(Package))
 * [metrics](https://github.com/cleberecht/singa/wiki/Metrics-(Mathematics))
+* [vectors](https://github.com/cleberecht/singa/wiki/Vectors-(Mathematics))
 
 # Chemistry
+* [package information](https://github.com/cleberecht/singa/wiki/Chemistry-(Package))
 * [structure parsing](https://github.com/cleberecht/singa/wiki/Structure-parsing-(Chemistry))
 ## Alignment algorithms
 ### Fit3D
