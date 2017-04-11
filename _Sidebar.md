@@ -1,5 +1,5 @@
 # Mathematics
-* [Metrics](https://github.com/cleberecht/singa/wiki/Metrics-(Mathematics))
+* [metrics](https://github.com/cleberecht/singa/wiki/Metrics-(Mathematics))
 
 # Chemistry
 * [structure parsing](https://github.com/cleberecht/singa/wiki/Structure-parsing-(Chemistry))
