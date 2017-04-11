@@ -194,7 +194,7 @@ For example, if you want to find a nucleotide motif represented by the phosphoru
     Fit3D fit3d = Fit3DBuilder.create()
         .query(nucleotideMotif)
         .target(nucleotideTarget.getAllChains().get(0)) // use the first chain
-        .atomFilter(StructuralEntityFilter.Atoms.isPhosphorus())
+        .atomFilter(StructuralEntityFilter.AtomFilter.isPhosphorus())
         .run();
 
 Or if you are interested in the side chain accuracy of the alignment of a protein motif, you can use:
