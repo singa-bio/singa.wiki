@@ -47,7 +47,7 @@ To run a Fit3D search of the catalytic triad against another member of the same 
 query structure and define the motif of interest:
 
     Structure target = PDBParserService.parseProteinById("4CHA");
-    StructuralMotif queryMotif = StructuralMotif.fromLeafs(1, target, LeafIdentifiers.of("B-57", "B-102", "C-195"));
+    StructuralMotif queryMotif = StructuralMotif.fromLeafs(target, LeafIdentifiers.of("B-57", "B-102", "C-195"));
 
 Now you can easily run a search in an arbitrary target structure, e.g.
 [1KLT](http://www.rcsb.org/pdb/explore/explore.do?structureId=1klt):
@@ -58,7 +58,7 @@ Now you can easily run a search in an arbitrary target structure, e.g.
             
     Fit3D fit3d = Fit3DBuilder.create()
         .query(queryMotif)
-        .target(target.getAllModels().get(0)) // use the first model
+        .target(target.getFirstModel()) // use the first model
         .run();
         
 You can also perform this search against the single chain A of the target:
