@@ -99,7 +99,7 @@ Load a query structure that contains the structural motif of interest, e.g. chai
     
 Extract the structural motif:
 
-    StructuralMotif queryMotif = StructuralMotif.fromLeafs(1 /*intrinsically used identifier*/, motifContainingStructure, LeafIdentifiers.of("A-22", "A-51", "A-52", "A-74"));
+    StructuralMotif queryMotif = StructuralMotif.fromLeaves(1 /*intrinsically used identifier*/, motifContainingStructure, LeafIdentifiers.of("A-22", "A-51", "A-52", "A-74"));
     
 [[images/motif_2ees.png]]
 
