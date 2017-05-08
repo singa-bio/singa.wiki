@@ -7,7 +7,7 @@ package and ready to use Metrics are provided in the static `VectorMetricProvide
 
 The **Metrizable** interface is used to assign the ability to calculate the distance between two instances of the 
 object. The `MetrizableType` defines the kind of attribute that is used to calculate the distance. For example Atoms are
-compared using their cooridnates in the form of [[Vectors|Vectors-(Mathematics)].
+compared using their coordinates in the form of [[Vectors|Vectors-(Mathematics)]].
 
 Given a set of vectors:
 

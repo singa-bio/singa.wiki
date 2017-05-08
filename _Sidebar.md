@@ -5,6 +5,7 @@
 
 # Chemistry
 * [package information](https://github.com/cleberecht/singa/wiki/Chemistry-(Package))
+* [structure model](https://github.com/cleberecht/singa/wiki/Structure-model-(Chemistry))
 * [structure parsing](https://github.com/cleberecht/singa/wiki/Structure-parsing-(Chemistry))
 ## Alignment algorithms
 ### Fit3D
