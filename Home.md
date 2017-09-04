@@ -29,7 +29,6 @@ SiNGA is deployed to the [Maven Central Repository](https://mvnrepository.com/ar
 </dependencies>
 ```
 
-
 ## Current structure
 SiNGA is currently divided into six modules intended for different areas of application. The sections listed in the following part are less likely to change, so some of the packages you might want to use are:
 
