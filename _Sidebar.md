@@ -1,5 +1,6 @@
 # Mathematics
 * [package information](https://github.com/cleberecht/singa/wiki/Mathematics-(Package))
+* [graphs](https://github.com/cleberecht/singa/wiki/Graphs-(Mathematics))
 * [metrics](https://github.com/cleberecht/singa/wiki/Metrics-(Mathematics))
 * [vectors](https://github.com/cleberecht/singa/wiki/Vectors-(Mathematics))
 
