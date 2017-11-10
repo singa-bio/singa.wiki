@@ -41,7 +41,7 @@ graph algorithms.
 
 ### Structure
 
-*Main Article [[Structure model|Structure-model(Chemistry)]]*
+*Main Article [[Structure model|Structure-model-(Chemistry)]]*
 
 A **Structure** represents chemical objects in a three dimensional space. Substructures are used to partition a 
 structure into smaller branchSubstructures that can be connected with edges.

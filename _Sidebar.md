@@ -15,3 +15,11 @@
 * binding site aligment
 ### Consensus Alignment
 * multiple fragment alignment
+
+# Simulation
+* [package information](https://github.com/cleberecht/singa/wiki/Simulation-(Package))
+* simulation setup
+## Phenomena
+* diffusion
+* reactions
+* membrane transport
