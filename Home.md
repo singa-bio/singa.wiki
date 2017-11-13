@@ -15,7 +15,7 @@ Many aspects are under development. API changes might be frequent, never the les
 ## Quick start
 SiNGA is deployed to the [Maven Central Repository](https://mvnrepository.com/artifact/de.bioforscher.singa). Simply add the desired modules to your ```pom.xml```:
 
-```
+```xml
 <dependencies>
     <dependency>
         <groupId>de.bioforscher.singa</groupId>
