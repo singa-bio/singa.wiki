@@ -1,6 +1,4 @@
 # SiNGA
-SiNGA (**Si**mulation of **N**atural **S**ystems using **G**raph **A**utomata) desires to be a open-source project to model and simulate natural systems. We try to create a lightweight, explicit, and clear framework to tackle problems occurring in life sciences.
-
 SiNGA (**Si**mulation of **N**atural **S**ystems using **G**raph **A**utomata) is an open-source library containing
 tools especially for structural bioinformatics and systems biology.
 
@@ -19,114 +17,55 @@ SiNGA is deployed to the [Maven Central Repository](https://mvnrepository.com/ar
 <dependencies>
     <dependency>
         <groupId>de.bioforscher.singa</groupId>
-        <artifactId>singa-core</artifactId>
-        <version>0.2.3</version>
-    </dependency>
-    <dependency>
-        <groupId>de.bioforscher.singa</groupId>
-        <artifactId>singa-chemistry</artifactId>
-        <version>0.2.3</version>
+        <artifactId>singa-[module]</artifactId>
+        <version>0.3.3</version>
     </dependency>
     <!-- more dependencies -->
 </dependencies>
 ```
 
-## Current structure
-SiNGA is currently divided into six modules intended for different areas of application.
+## Documentation
+The full JavaDocs are available at [cleberecht.github.io/singa-doc](https://cleberecht.github.io/singa-doc).
 
-### Module: Core 
-You probably won't need this package if, you a not planning to use other SiNGA modules. I contains multiple classes
-and interfaces to provide a uniform basis for problem independent (if there is such a thing) programming.
+## Modules
+SiNGA is currently divided into eight modules intended for different areas of application.
 
-##### Events
-The *event emitter* and *event listener* interfaces can be used to implement an event-based pattern without having to
-inherit classes.
+### Core 
+The core module contains some shared functionality and utility used in other modules, for example a parsing template, resource loading.
 
-##### Identifier
-The *identifier* model can be used to make objects identifiable using a uniformly formatted sting. Currently 
-implemented are several identifiers used across biological and chemical databases.
-
-##### Utility
-*Pair*s can be used to reliably return tow related objects from a method.
-*Range* is a pair of bounded objects that can be used to check whether something lies inside or outside of this range.
-A *label* is an object that identifies the location or position of something in the object that implements this interface.
-
-### Module: Mathematics
+### Mathematics
 [Get started](https://github.com/cleberecht/singa/wiki/Mathematics-(Package))
 
-The mathematics package is designed for the convenient and uniform handling of everything mathematical.
+The mathematics package contains the basic mathematical structures for frequent bioinformatic applications. This encompasses different classes of graphs, trees, matrices, vectors, geometry, metrics and a little topology.
 
-##### Concepts
-[Get started](https://github.com/cleberecht/singa/wiki/Concepts-(Mathematics))
+Further algorithms such as matrix decompositions, graph path finding and vector super imposition and voronoi diagram creation are provided.
 
-SiNGA implement mathematical concepts such as *addition*, *subtraction* and *inversion* as interfaces to allow for
-unrestricted implementation of those concepts for usage in *vectors*, *matrices*, *scalars*, and so on. Those
-interfaces also provide default convenience methods, that are for instance able to sum over vectors or matrices.
-
-##### Vectors
-[Get started](https://github.com/cleberecht/singa/wiki/Vectors-(Mathematics))
-
-Multidimensional vectors and convenience classes for Scalars, 2D and 3D are provided. Calculations are implemented as 
-concepts. 
-
-##### Matrices
-Different matrix classes are defined to represent often used attributes (e.g. *square* and *symmetric matrices*). The
-different types of matrices can freely be converted into each other. They also operate concept based and can be used in
-combination with vectors.
-
-##### Metrics
-[Get started](https://github.com/cleberecht/singa/wiki/Metrics-(Mathematics))
-
-The metrics package provides interfaces to implement different *metrics* that can be applied to *metrizable* objects.
-Implementations are provided for *angular distance*, *cosine similarity*, *jaccard metric*, *minkowski metric* 
-(e.g. euclidean and manhattan) for vectors, and the *shortest path metric* for graphs. The metric provider class
-supplies static ready to use metrics.
-
-##### Geometry
-The implemented section of geometrical objects is not only intended for rendering but also for calculation. You are
-able to retrieve points from parabolas or lines, calculate intersections and request certain attributes.
-
-##### Graphs
-[Get started](https://github.com/cleberecht/singa/wiki/Graphs-(Mathematics))
-
-Graphs are collections of objects that are connected by edges (as we are sure you all know). Nodes are modeled to hold
-references of their neighbors and have a position specified by a vector. Some simple graph oriented calculations can
-be done. Such as finding shortest paths
-
-### Module: Chemistry
+### Chemistry
 [Get started](https://github.com/cleberecht/singa/wiki/Chemistry-(Package))
 
-The chemistry package is roughly divided into an descriptive and physical approach to represent chemical entities.
+The chemistry module contains classes required for the handling of information of chemical entities.
 
-##### Elements
-The elements package provides all elements with some often used attributes. It is also possible to quickly create
-isotopes and ions from elements.
+Entities can be annotated with Features in accordance with the features module. Can be annotated to entities using estimation algorithms and databases. Features can used for further processing and have quantitative character such as molecular mass or diffusivity, whereas annotations should be used for qualitative data such as textual descriptions and taxonomy data.
 
-##### Parser
-Chemical entities can be parsed from the ChEBI Database and imported from PubChem XML Files.
+### Structures
+Defines data structures to handle macromolecular structures. Structures can be fetched in legacy pdb format or in the macro molecular transmission format, online as well as local. Alignments and structural motif searching can be performed. Interaction can be parsed from Protein Ligand Interaction Profiler xml files and processed.
 
-##### Physical
-The physical representations of chemical entities approaches the problem from a graph theoretic side 
-([see here](https://github.com/cleberecht/singa/wiki/Structure-model-(Chemistry))).
-You are able to fetch structures from the pdb database 
-([see here](https://github.com/cleberecht/singa/wiki/Structure-model-(Chemistry))), align structures and seach for
-structural motifs ([see here](https://github.com/cleberecht/singa/wiki/Structure-Alignments-(Chemistry))).
+### Simulation
+The simulations allows for the definition of models and simulations based on modules, that define cellular processes. A spatial component can be defined using a graph like structure spanned over the simulation space. Each node of the graph is responsible for the simulation of a subsection of the simulation space. Modules for reactions, different types of diffusion, and transport processes are available. The SimulationManager can be used to conveniently write trajectories of the simulation, define termination conditions.
 
-### Module: Simulation
-This module is currently combining an api to simulate different cellular processes using an approach similar to 
-cellular automata; the eponymic graph automata, and an javafx implementations (application class BioGraphSimulation)
-as a gui.
+The next major update will bring major improvements and refactorings to this package.
 
-In a modular approach, a simulation is created (examples can be found in the SimulationExampleProvider class)
-with a spatial and temporal component. A underlying graph automaton is specified, where each node is capable of
-holding a certain concentration of species. Furthermore different phenomena (e.g. diffusion and chemical reactions)
-can be applied to change those concentrations.
+### Features
+The features module allows to annotate additional information to objects. Features can be automatically resolved by writing FeatureProviders, Features are also recursively resolved if all necessary FeatureProviders are available. Multiple ways to resolve a single Feature can be implemented using priority groups.
 
-### Module: Features
-The features package provides the possibility to automatically retrieve certain *Features* from databases. Additionally
-[Units of Measurement](https://github.com/unitsofmeasurement) project is used to attach correct units to features if
-necessary. Some systems biology specific units are defined and some Utilities are implemented.
+Identifiers for databases are implemented as features und can be resolved from databases to access other databases. Additionally, identifiers can be checked for validity and retrieved from a list of string using their inherent pattern.
 
-### Module: Javafx
-The javafx package contains a renderer based interface, that provides default implementations to draw the
-geometric shapes and graphs implemented in the mathematics package. A very simple protein viewer is also available.
+Quantities and Units for are specified with the units of measurements library. Commonly used units and natural constants are deposited here als well.
+
+### Javafx
+The Javafx module provides means to visualize data from the framework directly. The Renderer allows to render objects from the mathematics/geometry package to any GraphicsContext provided by Javafx. A viewer for graphs is implemented to visualize and arrange graphs. A very simple viewer for macromolecular structures is also available. Different examples and Playgrounds are provided.
+
+This module requires the Orace version of the JDK.
+
+### Sequences
+A very minimal package for sequence handling. Provides a parser for sequences from the ENA database, works in conjunction with the structure package to provide sequences for consecutive structures. Further Needleman Wunsch alignments can be computed.
