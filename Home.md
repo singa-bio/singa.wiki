@@ -2,7 +2,7 @@
 SiNGA (**Si**mulation of **N**atural **S**ystems using **G**raph **A**utomata) is an open-source library containing
 tools especially for structural bioinformatics and systems biology.
 
-Many aspects are under development. API changes might be frequent, never the less we try to keep them minimal.
+Many aspects are under development. API changes might be frequent, nevertheless we try to keep them minimal.
 
 ## Our tenets
 * explicit is better than implicit
@@ -38,20 +38,20 @@ The core module contains some shared functionality and utility used in other mod
 
 The mathematics package contains the basic mathematical structures for frequent bioinformatic applications. This encompasses different classes of graphs, trees, matrices, vectors, geometry, metrics and a little topology.
 
-Further algorithms such as matrix decompositions, graph path finding and vector super imposition and voronoi diagram creation are provided.
+Further algorithms such as matrix decomposition, graph path finding and vector super imposition and voronoi diagram creation are provided.
 
 ### Chemistry
 [Get started](https://github.com/cleberecht/singa/wiki/Chemistry-(Package))
 
 The chemistry module contains classes required for the handling of information of chemical entities.
 
-Entities can be annotated with Features in accordance with the features module. Can be annotated to entities using estimation algorithms and databases. Features can used for further processing and have quantitative character such as molecular mass or diffusivity, whereas annotations should be used for qualitative data such as textual descriptions and taxonomy data.
+Entities can be annotated with Features in accordance with the Features module. Features are assigned to entities using estimation algorithms and databases. Features can be used for further processing and have quantitative character such as molecular mass or diffusivity. Annotations should be used for qualitative data such as textual descriptions and taxonomy.
 
 ### Structures
-Defines data structures to handle macromolecular structures. Structures can be fetched in legacy pdb format or in the macro molecular transmission format, online as well as local. Alignments and structural motif searching can be performed. Interaction can be parsed from Protein Ligand Interaction Profiler xml files and processed.
+The structure module defines data structures to handle macromolecular structures. Structures can be fetched in legacy PDB format or in the macro molecular transmission format (mmtf), online as well as local. Structural alignments and motif searching can be performed. Interaction can be parsed from [Protein Ligand Interaction Profiler](https://projects.biotec.tu-dresden.de/plip-web/plip/) XML files and processed.
 
 ### Simulation
-The simulations allows for the definition of models and simulations based on modules, that define cellular processes. A spatial component can be defined using a graph like structure spanned over the simulation space. Each node of the graph is responsible for the simulation of a subsection of the simulation space. Modules for reactions, different types of diffusion, and transport processes are available. The SimulationManager can be used to conveniently write trajectories of the simulation, define termination conditions.
+The simulation component of SiNGA allows for the definition of models and simulations based on modules, that define cellular processes. A spatial component can be defined using a graph like structure that is placed across the simulation space. Each node of the graph is responsible for the simulation of a subsection of the simulation space. Modules for reactions, different types of diffusion, and transport processes are available. The SimulationManager can be used to conveniently write trajectories of the simulation, define termination conditions.
 
 The next major update will bring major improvements and refactorings to this package.
 
