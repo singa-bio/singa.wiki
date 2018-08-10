@@ -10,7 +10,7 @@
 # Structure
 * [structure model](https://github.com/cleberecht/singa/wiki/Structure-model-(Chemistry))
 * [structure parsing](https://github.com/cleberecht/singa/wiki/Structure-parsing-(Structure))
-* [structural alignments and motifs](https://github.com/cleberecht/singa/wiki/Structure-Alignments-(Chemistry))
+* [structural alignments and motifs](https://github.com/cleberecht/singa/wiki/Structure-Alignments-(Structure))
 
 # Simulation
 * [package information](https://github.com/cleberecht/singa/wiki/Simulation-(Package))
