@@ -6,20 +6,11 @@
 
 # Chemistry
 * [package information](https://github.com/cleberecht/singa/wiki/Chemistry-(Package))
+
+# Structure
 * [structure model](https://github.com/cleberecht/singa/wiki/Structure-model-(Chemistry))
-* [structure parsing](https://github.com/cleberecht/singa/wiki/Structure-parsing-(Chemistry))
-## Alignment algorithms
-### Fit3D
-* [structural motif search](https://github.com/cleberecht/singa/wiki/Structure-Alignments-(Chemistry))
-### Fit3DS
-* binding site aligment
-### Consensus Alignment
-* multiple fragment alignment
+* [structure parsing](https://github.com/cleberecht/singa/wiki/Structure-parsing-(Structure))
+* [structural alignments and motifs](https://github.com/cleberecht/singa/wiki/Structure-Alignments-(Chemistry))
 
 # Simulation
 * [package information](https://github.com/cleberecht/singa/wiki/Simulation-(Package))
-* simulation setup
-## Phenomena
-* diffusion
-* reactions
-* membrane transport
