@@ -1,5 +1,3 @@
-#Matrices 
-
 **Matrices** are mathematical constructs that contains multiple values. They represent a rectangular array of numbers organized in rows and columns. SiNGA differentiates between labeled and unlabeled matrices. A matrix is a [[Ring|Concepts-(Mathematics)#ring]] and [[MultiDimensional|Concepts-(Mathematics)#multidimensional]].
 
     1,00 5,00 6,00 9,00 8,00 7,00
