@@ -11,7 +11,7 @@ accessed using a convenient method chaining API for most features.
 The **Structure** class is the topmost container of any molecular data. Any **Structure** Object my contain a number of
 **BranchSubstructure**s such as **Chain**s or **StructuralModel**s. In general **BranchSubstructure**s are containers 
 that allow the grouping of any actual atom data points. Commonly this grouping is predefined by the 
-[[parsed|Structure-parsing-(Chemistry)]] structural data. Since no actual atomic data is stored in branches, 
+[[parsed|Structure-parsing-(Structure)]] structural data. Since no actual atomic data is stored in branches, 
 additional groupings such as **StructuralMotif**s is possible. **BranchSubstructure**s are able to store other 
 **BranchSubstructures**, allowing for hierarchical grouping. Additionally, they may contain **LeafSubstructures** with
 the actual **Atom** data.
