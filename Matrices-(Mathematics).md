@@ -16,7 +16,7 @@ Labeled matrices are useful to map indices with values. For example a [substitut
     R4 13 14 15 16
 > A classical labeld map
 
-###How to generate a matrix
+### How to generate a matrix
 There are some possibilities to initiate a matrix in this package. It is possible to create a [identity matrix](https://en.wikipedia.org/wiki/Identity_matrix) with `generateIdentityMatrix(size)` or a matrix of ones with `generateMatrixOfOnes(rowsize, columnsize)`.  Additionally, matrices can be instantiated using arrays. 
 
     Matrix matrix = new RegularMatrix(new double[][]{{2, 1, -1}, {-3, -1, 2}, {-2, 1, 2}});
@@ -45,8 +45,8 @@ The method `.readUnlabeledMatrixFromCSV("your_path/your_file", delimiter)` is in
     LabeledMatrix labeledMatrix =  Matrices.readLabeledMatrixFromCSV(labeledPath, ";");
 > read a labeled matrix from text file.
      
- ###Work with matrices
- ####Regular matrices
+### Work with matrices
+#### Regular matrices
  In the class [RegularMatrix](https://singa.bio/bio/singa/mathematics/matrices/RegularMatrix.html), methods are implemented which, fulfill simple mathematical operations on matrices. The following table lists some methods:
  
  |Method|Function|
@@ -59,7 +59,7 @@ The method `.readUnlabeledMatrixFromCSV("your_path/your_file", delimiter)` is in
  |`transpose`| The transposition of this m-by-n matrix is a new matrix n-by-m formed by turning columns into rows and vice versa.|
  
  
- ####Labeled matrices
+ #### Labeled matrices
  In the class [LabeledRegularMatrix](https://singa.bio/bio/singa/mathematics/matrices/LabeledRegularMatrix.html), methods are implemented to work with labeled matrices. Here it is possible to manipulate the labels or get any information based on the labels.
  
  |Method|Function|
@@ -70,7 +70,7 @@ The method `.readUnlabeledMatrixFromCSV("your_path/your_file", delimiter)` is in
  |`getValueFromPosition`| Returns a value using the position given by a Pair of Integers.|
  |`getStringRepresentation`| Returns a string representation of the labelled matrix such that a CSV compatible format is achieved.|
  
- ###Algorithms 
+ ### Algorithms 
  **[SVD (singular-value decomposition)](https://en.wikipedia.org/wiki/Singular-value_decomposition)**
  
  The singular-value decomposition (SVD) is a factorization of a real or complex matrix. With this algorithm it is possible to determine the singular values. These characterize the properties of the matrix. The algorithms is applyable  to quatric and non-quaternary matrices. The class `SVDecomposition` provides the algorithm.
