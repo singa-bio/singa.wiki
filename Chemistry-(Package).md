@@ -21,7 +21,6 @@ Ions and isotopes can be created.
 Elements can also dynamically be fetched.
 
 ### Parser
-Different parsers are implemented for a variety of use cases. Chemical entities can be parsed from the ChEBI Database 
-and imported from PubChem XML Files. Macro molecular structures can be parsed using the 
-[[Structure Parser|Structure-parsing-(Chemistry)]] StructureParser.
+Different parsers are implemented for a variety of use cases. Chemical entities can be parsed from the ChEBI Database and imported from PubChem XML Files. Macro molecular structures can be parsed using the 
+[[Structure Parser|Structure-parsing-(Structure)]] StructureParser.
 
