@@ -10,7 +10,7 @@ instance able to sum over vectors or matrices.
 Multidimensional vectors and convenience classes for Scalars(1D), 2D and 3D are provided. Calculations are implemented
 as concepts. 
 
-##### Matrices
+##### [[Matrices|Matrices-(Mathematics)]]
 Different matrix classes are defined to represent often used attributes (e.g. *square* and *symmetric matrices*).
 The different classes can freely be converted into each other. They also operate concept based and can be used in
 combination with vectors.
@@ -25,7 +25,7 @@ ready to use metrics.
 The implemented section of geometrical objects is not only intended for rendering but also for calculation. You are able
 to retrieve points from parabolas or lines, calculate intersections and request certain attributes.
 
-##### Graphs
+##### [[Graphs|Graphs-(Mathematics)]]
 Graphs are collections of objects that are connected by edges (as we a sure you all know). Nodes are modeled to "know"
 their neighbors and have a position, that can or cannot be assigned. Some simple graph oriented calculations can be
 done.

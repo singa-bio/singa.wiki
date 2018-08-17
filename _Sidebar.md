@@ -3,6 +3,7 @@
 * [graphs](https://github.com/cleberecht/singa/wiki/Graphs-(Mathematics))
 * [metrics](https://github.com/cleberecht/singa/wiki/Metrics-(Mathematics))
 * [vectors](https://github.com/cleberecht/singa/wiki/Vectors-(Mathematics))
+* [matrices](https://github.com/cleberecht/singa/wiki/Matrices-(Mathematics))
 
 # Chemistry
 * [package information](https://github.com/cleberecht/singa/wiki/Chemistry-(Package))

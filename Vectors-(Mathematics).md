@@ -43,13 +43,13 @@ With the vectors you can perform simple arithmetic operations like `add`, `subst
                   
 ### Vectors
 
-The class `Vectors` contains static utility methods to create and handle different vectors. The following table shows some methods an their function.
+The class [Vectors](https://singa.bio/bio/singa/mathematics/vectors/Vectors.html) contains static utility methods to create and handle different vectors. The following table shows some methods an their function.
 
 |Method|Function|
 |---|---|
-|`generateRandomVector3D()`| Generates a random 3D vector (a similar method is also available for 2D vectors).|
+|`generateRandomVector3D`| Generates a random 3D vector (a similar method is also available for 2D vectors).|
 |`getMedian`| Returns the median value for a given vector.|
+|`getStandardDeviation`| Returns the standard deviation of all elements in the vector.|
 |`getMaximalValueForIndex`| Compares all values of the given index for all given vectors and returns the largest value found (a similar method is also available for minimal value).|
 |`getCentroid`| Computes the centroid of all vectors in the collection by summing them and dividing by the number of vectors in the collection.|
 |`gramSchmidtProjection`| The projection for the (modified) [Graham-Schmidt process](https://en.wikipedia.org/wiki/Gram%E2%80%93Schmidt_process).|
-|`getStandardDeviation`| Returns the standard deviation of all elements in the vector.|
